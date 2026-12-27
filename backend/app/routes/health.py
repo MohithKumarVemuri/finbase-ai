@@ -13,7 +13,9 @@ def health() -> dict[str, str]:
 
 @router.get("/ready")
 def ready(request: Request):
-    pipeline = getattr(request.app.state, "pipeline", None)
+    from app.main import ensure_pipeline
+
+    pipeline = ensure_pipeline(request.app)
     if pipeline is None:
         return JSONResponse(
             status_code=503,

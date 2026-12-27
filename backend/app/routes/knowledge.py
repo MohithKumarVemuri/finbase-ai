@@ -9,7 +9,9 @@ router = APIRouter(prefix="/api/v1", tags=["knowledge"])
 
 @router.get("/knowledge", response_model=KnowledgeResponse)
 def get_knowledge(request: Request) -> KnowledgeResponse:
-    pipeline = getattr(request.app.state, "pipeline", None)
+    from app.main import ensure_pipeline
+
+    pipeline = ensure_pipeline(request.app)
     if pipeline is None:
         raise HTTPException(status_code=503, detail="Knowledge index is not loaded.")
 
@@ -27,7 +29,9 @@ def get_knowledge(request: Request) -> KnowledgeResponse:
 
 @router.get("/sources/{chunk_id}", response_model=SourceItem)
 def get_source_by_id(chunk_id: str, request: Request) -> SourceItem:
-    pipeline = getattr(request.app.state, "pipeline", None)
+    from app.main import ensure_pipeline
+
+    pipeline = ensure_pipeline(request.app)
     if pipeline is None:
         raise HTTPException(status_code=503, detail="Knowledge index is not loaded.")
 

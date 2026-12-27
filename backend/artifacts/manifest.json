@@ -1,0 +1,119 @@
+{
+  "corpus_version": "finbase-6fadc005bb7e5f43",
+  "built_at_utc": "2026-12-27T06:49:17.328545+00:00",
+  "chunk_mode": "section_aware",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "",
+  "embedding_dimension": 384,
+  "total_pages": 152,
+  "total_chunks": 896,
+  "counts_by_type": {
+    "table": 156,
+    "faq": 600,
+    "policy": 140
+  },
+  "counts_by_category": {
+    "fixed_deposits_wealth": 144,
+    "savings_banking": 159,
+    "credit_cards": 151,
+    "personal_loans": 162,
+    "kyc_security": 138,
+    "payments_upi": 142
+  },
+  "unique_evidence_groups": 301,
+  "source_hashes": {
+    "sample_1.pdf": "24211b095e120204de192fcf4d052944af28ea683a26980dcd1bfdeab6b6d614",
+    "sample_2.pdf": "5c7b04d0a40a8a008b21ae73e0e5377b68385a8720ebd24916cd7424c2529c05",
+    "sample_3.pdf": "2667daba441d92add0a299e3b99df56264875933db0ae615378211ab93af9e2b",
+    "sample_4.pdf": "4ad45e092ff07035499b8ef8a3e83a39f659e61e1a469c6920a9587a128a08cb",
+    "sample_5.pdf": "aad9ebca565916cef8ca21134ac08dd17ddf868acae9fdb10d033e30515f167d",
+    "sample_6.pdf": "37b060e471de72c6e4df3b886948b69fa2e2175ef25d7a9136553100d901ab75"
+  },
+  "documents": [
+    {
+      "source_file": "sample_1.pdf",
+      "document_title": "FinBase Fixed Deposits & Wealth Products Master Guidelines",
+      "document_code": "FB-POL-FDW-2026-V3",
+      "effective_date": "2026-10-01",
+      "category": "fixed_deposits_wealth",
+      "page_count": 25,
+      "chunk_count": 144,
+      "sha256": "24211b095e120204de192fcf4d052944af28ea683a26980dcd1bfdeab6b6d614"
+    },
+    {
+      "source_file": "sample_2.pdf",
+      "document_title": "FinBase Payments, UPI & Refund Settlement SOP",
+      "document_code": "FB-SOP-PAY-2026-V4",
+      "effective_date": "2026-10-01",
+      "category": "payments_upi",
+      "page_count": 25,
+      "chunk_count": 142,
+      "sha256": "5c7b04d0a40a8a008b21ae73e0e5377b68385a8720ebd24916cd7424c2529c05"
+    },
+    {
+      "source_file": "sample_3.pdf",
+      "document_title": "FinBase Credit Cards Comprehensive Handbook & Cardholder",
+      "document_code": "FB-POL-CC-2026-V5",
+      "effective_date": "2026-10-01",
+      "category": "credit_cards",
+      "page_count": 26,
+      "chunk_count": 151,
+      "sha256": "2667daba441d92add0a299e3b99df56264875933db0ae615378211ab93af9e2b"
+    },
+    {
+      "source_file": "sample_4.pdf",
+      "document_title": "FinBase Digital Savings Accounts & Banking Operations Manual",
+      "document_code": "FB-POL-SAV-2026-V3",
+      "effective_date": "2026-10-01",
+      "category": "savings_banking",
+      "page_count": 25,
+      "chunk_count": 159,
+      "sha256": "4ad45e092ff07035499b8ef8a3e83a39f659e61e1a469c6920a9587a128a08cb"
+    },
+    {
+      "source_file": "sample_5.pdf",
+      "document_title": "FinBase Personal Loans Master Policy & Operational Manual",
+      "document_code": "FB-POL-PL-2026-V4",
+      "effective_date": "2026-10-01",
+      "category": "personal_loans",
+      "page_count": 26,
+      "chunk_count": 162,
+      "sha256": "aad9ebca565916cef8ca21134ac08dd17ddf868acae9fdb10d033e30515f167d"
+    },
+    {
+      "source_file": "sample_6.pdf",
+      "document_title": "FinBase KYC Verification, Compliance & Security Master Document",
+      "document_code": "FB-POL-KYC-SEC-2026-V5",
+      "effective_date": "2026-10-01",
+      "category": "kyc_security",
+      "page_count": 25,
+      "chunk_count": 138,
+      "sha256": "37b060e471de72c6e4df3b886948b69fa2e2175ef25d7a9136553100d901ab75"
+    }
+  ],
+  "warnings": [
+    "sample_4.pdf p2: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p3: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p3: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p3: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p4: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p4: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p4: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p5: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p5: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p6: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p6: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p6: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p7: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p7: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p7: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p8: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_4.pdf p8: malformed INR grouping '₹5,00,0' in table preserved verbatim",
+    "sample_5.pdf p9: malformed INR grouping '₹1,00,0' in table preserved verbatim"
+  ],
+  "artifact_hashes": {
+    "index.faiss": "009fd8583b4bce3e190b89ecad9a3d06f22aa4c4cadc937be2be6628c66a8a64",
+    "chunks.jsonl": "b7defc002d642568a32e722d43ab6b06db1d2ea7b518f9f15193f40e83488539",
+    "bm25_tokens.jsonl": "8f96560cb59c2fddba686a9aaf6db6d7d92cd69fcfab1893fd7bf33c12409f52"
+  }
+}

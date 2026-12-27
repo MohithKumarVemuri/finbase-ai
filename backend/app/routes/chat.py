@@ -32,7 +32,9 @@ def chat(payload: ChatRequest, request: Request):
             ).model_dump(),
         )
 
-    pipeline = getattr(request.app.state, "pipeline", None)
+    from app.main import ensure_pipeline
+
+    pipeline = ensure_pipeline(request.app)
     if pipeline is None:
         return JSONResponse(
             status_code=503,
