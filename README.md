@@ -60,4 +60,20 @@ python -m scripts.evaluate --split test --retrieval-only
 python -m scripts.evaluate --split test --generate   # requires GEMINI_API_KEY
 ```
 
+### Held-Out Test Evaluation Results (`backend/evaluation/test.jsonl`, 42 cases)
+Measured end-to-end with `gemini-2.5-flash` and `hybrid` retrieval (`backend/evaluation/results/test_generation_summary.json`):
+- **Completed / Errors**: `42 / 42` (`0` errors)
+- **Strict Fact Pass Rate**: `87.18%` (`0.8718`)
+- **Citation ID Validity**: `100%` (`1.0`)
+- **Abstention & Clarification Accuracy**: `100%` (`1.0`)
+- **Latency**: `p50 = 1696.17 ms`, `p95 = 10857.79 ms`
+
+## Live Deployment (Vercel)
+- **Frontend**: https://finbase-ai-liard.vercel.app
+- **Backend API**: https://finbase-ai-api.vercel.app (Swagger docs at https://finbase-ai-api.vercel.app/docs)
+
+### Vercel Deployment Notes
+- **Backend (`finbase-ai-api`)**: Root directory `backend`, framework `fastapi`, `VERCEL_SUPPORT_LARGE_FUNCTIONS=1` (with CPU-only PyTorch in `backend/requirements.txt`), `HF_HOME=/tmp/hf-cache`, `GEMINI_API_KEY`, and `ALLOWED_ORIGINS=http://localhost:5173,https://finbase-ai-liard.vercel.app`. Prebuilt `backend/artifacts/` are bundled and `ensure_artifacts()` auto-provisions if missing.
+- **Frontend (`finbase-ai`)**: Root directory `frontend`, framework `vite`, `VITE_API_BASE_URL=https://finbase-ai-api.vercel.app`.
+
 See [docs/evaluation.md](docs/evaluation.md) for full measured results, [docs/architecture.md](docs/architecture.md) for system design, [docs/data-quality.md](docs/data-quality.md) for the dataset audit, and [docs/api.md](docs/api.md) for API contracts.
