@@ -1,0 +1,13 @@
+{
+  "split": "test",
+  "total_cases": 42,
+  "completed_cases": 42,
+  "error_cases": 0,
+  "strict_correct_rate": 0.8718,
+  "citation_id_validity": 1.0,
+  "abstention_clarification_acc": 1.0,
+  "p50_ms": 1696.17,
+  "p95_ms": 10857.79,
+  "model": "gemini-2.5-flash",
+  "retrieval_mode": "hybrid"
+}

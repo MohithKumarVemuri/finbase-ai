@@ -9,8 +9,6 @@ import time
 from pathlib import Path
 from typing import Any
 
-os.environ.setdefault("HF_HOME", r"D:\hf-cache")
-
 BACKEND_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND_ROOT))
 
@@ -163,10 +161,13 @@ def main() -> None:
     parser.add_argument("--retrieval-only", action="store_true")
     parser.add_argument("--compare", action="store_true", help="Compare 4 retrieval baselines on split")
     parser.add_argument("--generate", action="store_true", help="Run full end-to-end LLM generation eval")
+    parser.add_argument("--reset", action="store_true", help="Clear previous generation checkpoint before running")
+    parser.add_argument("--delay", type=float, default=1.5, help="Delay in seconds between LLM calls")
     parser.add_argument("--k", type=int, default=5)
     args = parser.parse_args()
 
     settings = get_settings()
+    os.environ.setdefault("HF_HOME", settings.resolve_hf_home())
     eval_path = BACKEND_ROOT / "evaluation" / f"{args.split}.jsonl"
     cases = load_eval_cases(eval_path)
 
@@ -251,7 +252,7 @@ def main() -> None:
     if args.generate:
         from app.rag.pipeline import FinBasePipeline
         pipeline = FinBasePipeline(settings=settings, bundle=bundle, embedder=embedder)
-        run_generation_eval(cases, pipeline, results_dir, args.split)
+        run_generation_eval(cases, pipeline, results_dir, args.split, reset=args.reset, delay=args.delay)
 
 
 def run_generation_eval(
@@ -259,9 +260,13 @@ def run_generation_eval(
     pipeline: Any,
     results_dir: Path,
     split: str,
+    reset: bool = False,
+    delay: float = 1.5,
 ) -> None:
     """Run full generation evaluation with checkpointing and deterministic + citation checks."""
     out_jsonl = results_dir / f"{split}_generation_cases.jsonl"
+    if reset and out_jsonl.exists():
+        out_jsonl.unlink()
     done_ids: set[str] = set()
     records: list[dict[str, Any]] = []
     if out_jsonl.exists():
@@ -335,6 +340,8 @@ def run_generation_eval(
         records.append(rec)
         with out_jsonl.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        if delay > 0 and rec.get("predicted_status") in ("answered", "partial"):
+            time.sleep(delay)
 
     valid_recs = [r for r in records if not r.get("error")]
     ans_recs = [r for r in valid_recs if r["expected_status"] == "answered"]

@@ -60,6 +60,7 @@ def validate_and_hydrate(
     output: GeminiStructuredOutput,
     context_chunks: dict[str, DocumentChunk],
     relevance_scores: dict[str, float] | None = None,
+    query_text: str = "",
 ) -> tuple[str, str, list[ClaimItem], list[SourceItem], bool]:
     """
     Validate LLM structured output against retrieved context chunks.
@@ -83,14 +84,16 @@ def validate_and_hydrate(
             had_invalid_citation = True
             continue
 
-        # Verify key numeric tokens (e.g., rates/fees/amounts) appear in cited evidence
+        # Verify key numeric tokens (e.g., rates/fees/amounts) appear in cited evidence or user query
         cited_text = " ".join(context_chunks[eid].text for eid in valid_ids)
         cited_nums = _extract_numeric_tokens(cited_text)
+        query_nums = _extract_numeric_tokens(query_text) if query_text else set()
+        allowed_nums = cited_nums | query_nums
         claim_nums = _extract_numeric_tokens(cl.text)
-        # Allow small structural numbers (1, 2, 3, 4, 5, 60) or exact matches
+        # Allow small structural numbers (1, 2, 3, 4, 5) or exact matches in evidence/query
         unmatched_nums = {
             n for n in claim_nums
-            if n not in cited_nums and ("%" in n or len(n.rstrip("%")) >= 2)
+            if n not in allowed_nums and ("%" in n or len(n.rstrip("%")) >= 2)
         }
         if unmatched_nums:
             # Check if any unmatched number is a simple arithmetic derivative or unit; flag if suspicious

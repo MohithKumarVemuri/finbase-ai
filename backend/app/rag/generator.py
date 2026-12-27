@@ -37,7 +37,7 @@ class GeminiGenerator:
         api_key: str,
         model_name: str = "gemini-2.5-flash",
         timeout_seconds: int = 30,
-        max_retries: int = 2,
+        max_retries: int = 3,
     ) -> None:
         self.api_key = api_key.strip()
         self.model_name = model_name
@@ -80,7 +80,7 @@ class GeminiGenerator:
                     for tok in ("429", "503", "504", "timeout", "temporarily", "unavailable", "rate")
                 )
                 if is_transient and attempt < self.max_retries:
-                    delay = (0.8 * (2**attempt)) + random.uniform(0.0, 0.4)
+                    delay = (2.0 * (2**attempt)) + random.uniform(0.2, 0.8)
                     time.sleep(delay)
                     continue
                 if "timeout" in err_str or "504" in err_str:

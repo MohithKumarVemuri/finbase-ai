@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+import tempfile
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -48,10 +50,26 @@ class Settings(BaseSettings):
     min_hybrid_dense_floor: float = Field(default=0.28, alias="MIN_HYBRID_DENSE_FLOOR")
 
     allowed_origins: str = Field(
-        default="http://localhost:5173", alias="ALLOWED_ORIGINS"
+        default="http://localhost:5173,https://finbase-ai-liard.vercel.app",
+        alias="ALLOWED_ORIGINS",
     )
+    allowed_origin_regex: str = Field(
+        default=r"https://finbase-ai.*\.vercel\.app",
+        alias="ALLOWED_ORIGIN_REGEX",
+    )
+    hf_home: str = Field(default="", alias="HF_HOME")
     rate_limit_per_minute: int = Field(default=30, alias="RATE_LIMIT_PER_MINUTE")
     request_timeout_seconds: int = Field(default=30, alias="REQUEST_TIMEOUT_SECONDS")
+
+    def resolve_hf_home(self) -> str:
+        if self.hf_home.strip():
+            return self.hf_home.strip()
+        env_val = os.environ.get("HF_HOME", "").strip()
+        if env_val:
+            return env_val
+        if os.name == "nt" and Path("D:/").exists():
+            return r"D:\hf-cache"
+        return str(Path(tempfile.gettempdir()) / "hf-cache")
 
     def resolve_data_dir(self) -> Path:
         p = Path(self.data_dir)

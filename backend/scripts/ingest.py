@@ -6,11 +6,6 @@ import os
 import sys
 from pathlib import Path
 
-os.environ.setdefault("HF_HOME", r"D:\hf-cache")
-
-BACKEND_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(BACKEND_ROOT))
-
 from app.config import get_settings
 from app.rag.chunker import TokenAwareChunker
 from app.rag.embeddings import EmbeddingModel
@@ -25,6 +20,7 @@ def main() -> None:
     args = parser.parse_args()
 
     settings = get_settings()
+    os.environ.setdefault("HF_HOME", settings.resolve_hf_home())
     data_dir = settings.resolve_data_dir()
     artifact_dir = settings.resolve_artifact_dir()
 

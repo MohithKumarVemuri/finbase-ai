@@ -128,6 +128,7 @@ class FinBasePipeline:
             raw_output,
             context_map,
             relevance_scores=relevance_scores,
+            query_text=standalone,
         )
         if needs_repair:
             repair_prompt = (
@@ -140,6 +141,7 @@ class FinBasePipeline:
                 raw_output,
                 context_map,
                 relevance_scores=relevance_scores,
+                query_text=standalone,
             )
 
         top_rel = max((s.relevance_score or 0.0 for s in sources), default=ret.max_dense_score)

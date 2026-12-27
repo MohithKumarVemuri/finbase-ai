@@ -21,8 +21,17 @@ CATEGORY_HINTS: dict[str, tuple[str, ...]] = {
 }
 
 AMBIGUOUS_PATTERNS = (
-    re.compile(r"^\s*(?:what\s+is\s+the\s+)?(?:interest\s+rate|rate\s+of\s+interest|fee|fees|charges|limit|limits|penalty|minimum\s+amount)\s*\??\s*$", re.I),
+    re.compile(
+        r"^\s*(?:what\s+(?:is|are)\s+the\s+|tell\s+me\s+the\s+)?"
+        r"(?:interest\s+rate|interest\s+rates|rate\s+of\s+interest|fee|fees|charges|limit|limits|penalty|penalties|minimum\s+amount)\s*\??\s*$",
+        re.I,
+    ),
     re.compile(r"^\s*(?:how\s+much|what\s+are\s+the\s+charges)\s*\??\s*$", re.I),
+)
+
+UNSUPPORTED_TOPIC_PATTERNS = (
+    re.compile(r"\b(?:used\s+car\s+loan|car\s+loan|auto\s+loan|home\s+loan|mortgage|education\s+loan|bike\s+loan|two-wheeler\s+loan)\b", re.I),
+    re.compile(r"\b(?:chief\s+executive\s+officer|ceo|founder|share\s+price|stock\s+price|swift\s+wire|wire\s+transfer)\b", re.I),
 )
 
 STOPWORDS = {
@@ -309,17 +318,27 @@ class HybridRetriever:
                 gate_decision = "not_found"
                 gate_reason = f"Insufficient lexical match (max_bm25={max_bm25:.2f}, overlap={max_overlap:.2f})."
         else:
+            # Reject explicit out-of-scope products/entities not present in selected evidence
+            for pat in UNSUPPORTED_TOPIC_PATTERNS:
+                m = pat.search(query)
+                if m:
+                    term = m.group(0).lower()
+                    if not any(term in c.chunk.text.lower() for c in selected):
+                        gate_decision = "not_found"
+                        gate_reason = f"Unsupported topic '{m.group(0)}' not found in policy evidence."
+                        break
+
             top_dense = max(max_dense, max((c.dense_score for c in selected), default=0.0))
-            if top_dense < self.min_hybrid_dense_floor:
+            if gate_decision != "not_found" and top_dense < self.min_hybrid_dense_floor:
                 gate_decision = "not_found"
                 gate_reason = f"Dense similarity {top_dense:.3f} below floor {self.min_hybrid_dense_floor}."
-            elif top_dense < 0.50 and max_overlap < 0.50:
+            elif gate_decision != "not_found" and top_dense < 0.50 and max_overlap < 0.50:
                 gate_decision = "not_found"
                 gate_reason = (
                     f"Dense similarity {top_dense:.3f} < 0.50 "
                     f"and lexical overlap {max_overlap:.2f} < 0.50."
                 )
-            elif top_dense < 0.62 and max_overlap < 0.45:
+            elif gate_decision != "not_found" and top_dense < 0.62 and max_overlap < 0.45:
                 gate_decision = "not_found"
                 gate_reason = (
                     f"Dense similarity {top_dense:.3f} < 0.62 "

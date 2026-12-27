@@ -238,3 +238,52 @@ def load_artifacts(artifact_dir: Path) -> IndexBundle:
         bm25=bm25,
         manifest=manifest,
     )
+
+
+def ensure_artifacts(
+    data_dir: Path,
+    artifact_dir: Path,
+    embedder: EmbeddingModel,
+) -> IndexBundle:
+    """Load persisted artifacts, or provision them from data_dir if missing/invalid."""
+    try:
+        return load_artifacts(artifact_dir)
+    except Exception:
+        pass
+
+    from app.rag.chunker import TokenAwareChunker
+    from app.rag.loader import load_all_documents
+    from app.rag.preprocess import preprocess_document
+
+    target_dir = artifact_dir
+    try:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        probe = target_dir / ".write_probe"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink(missing_ok=True)
+    except OSError:
+        target_dir = Path(tempfile.gettempdir()) / "finbase-artifacts"
+        if (target_dir / "manifest.json").exists():
+            try:
+                return load_artifacts(target_dir)
+            except Exception:
+                pass
+
+    docs = load_all_documents(data_dir)
+    all_elements = []
+    all_warnings = []
+    for doc in docs:
+        elements, warnings = preprocess_document(doc)
+        all_elements.extend(elements)
+        all_warnings.extend(warnings)
+
+    chunker = TokenAwareChunker(model_name=embedder.model_name)
+    chunks = chunker.chunk_elements(all_elements)
+    return build_and_save_artifacts(
+        artifact_dir=target_dir,
+        docs=docs,
+        chunks=chunks,
+        embedder=embedder,
+        chunk_mode="section_aware",
+        warnings=all_warnings,
+    )
