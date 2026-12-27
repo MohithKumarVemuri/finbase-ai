@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "dense",
+    "k": 5,
+    "answerable_count": 15,
+    "hit_at_k": 0.4667,
+    "precision_at_k": 0.0933,
+    "recall_at_k": 0.4667,
+    "mrr_at_k": 0.33,
+    "full_evidence_coverage": 0.4667,
+    "answerable_gate_acc": 0.8667,
+    "unanswerable_gate_acc": 1.0,
+    "p50_ms": 22.42,
+    "p95_ms": 32.48,
+    "config": "1_recursive_dense"
+  },
+  {
+    "mode": "dense",
+    "k": 5,
+    "answerable_count": 15,
+    "hit_at_k": 0.7333,
+    "precision_at_k": 0.2011,
+    "recall_at_k": 0.7333,
+    "mrr_at_k": 0.4556,
+    "full_evidence_coverage": 0.7333,
+    "answerable_gate_acc": 0.8667,
+    "unanswerable_gate_acc": 1.0,
+    "p50_ms": 21.7,
+    "p95_ms": 27.01,
+    "config": "2_section_dense"
+  },
+  {
+    "mode": "bm25",
+    "k": 5,
+    "answerable_count": 15,
+    "hit_at_k": 0.8,
+    "precision_at_k": 0.2344,
+    "recall_at_k": 0.8,
+    "mrr_at_k": 0.5667,
+    "full_evidence_coverage": 0.8,
+    "answerable_gate_acc": 1.0,
+    "unanswerable_gate_acc": 0.3333,
+    "p50_ms": 24.18,
+    "p95_ms": 27.39,
+    "config": "3_section_bm25"
+  },
+  {
+    "mode": "hybrid",
+    "k": 5,
+    "answerable_count": 15,
+    "hit_at_k": 0.8,
+    "precision_at_k": 0.21,
+    "recall_at_k": 0.8,
+    "mrr_at_k": 0.7333,
+    "full_evidence_coverage": 0.8,
+    "answerable_gate_acc": 0.9333,
+    "unanswerable_gate_acc": 1.0,
+    "p50_ms": 23.69,
+    "p95_ms": 26.82,
+    "config": "4_section_hybrid_rrf"
+  }
+]
